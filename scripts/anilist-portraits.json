@@ -1,0 +1,362 @@
+{
+  "sasuke": {
+    "series": "naruto",
+    "matchedName": "Sasuke Uchiha",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b13-SISLEw1oAD7a.png"
+  },
+  "kakashi": {
+    "series": "naruto",
+    "matchedName": "Kakashi Hatake",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b85-mkVBh2yjxjmx.png"
+  },
+  "itachi": {
+    "series": "naruto",
+    "matchedName": "Itachi Uchiha",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b14-9Kb1E5oel1ke.png"
+  },
+  "madara": {
+    "series": "naruto",
+    "matchedName": "Madara Uchiha",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b53901-HnRKSoHMG5Vg.png"
+  },
+  "sakura": {
+    "series": "naruto",
+    "matchedName": "Sakura Haruno",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b145-IorfpI8arxeX.png"
+  },
+  "gaara": {
+    "series": "naruto",
+    "matchedName": "Gaara",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b1662-4E5J0LX9jZKZ.png"
+  },
+  "jiraiya": {
+    "series": "naruto",
+    "matchedName": "Jiraiya",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b2423-RO5MyoXSA9OL.png"
+  },
+  "minato": {
+    "series": "naruto",
+    "matchedName": "Minato Namikaze",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b2535-Xq9WKNPJQEt3.png"
+  },
+  "pain": {
+    "series": "naruto",
+    "matchedName": "Pain",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b3180-ITMGBLWNBOgV.png"
+  },
+  "zoro": {
+    "series": "onepiece",
+    "matchedName": "Zoro Roronoa",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b62-S7oAeA9WInjV.png"
+  },
+  "sanji": {
+    "series": "onepiece",
+    "matchedName": "Sanji",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b305-6lisPmHtCnLT.png"
+  },
+  "nami": {
+    "series": "onepiece",
+    "matchedName": "Nami",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b723-vp5hPptgnNEC.png"
+  },
+  "law": {
+    "series": "onepiece",
+    "matchedName": "Law Trafalgar",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b13767-U604OJN9dxCn.jpg"
+  },
+  "ace": {
+    "series": "onepiece",
+    "matchedName": "Ace Portgas",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b2072-Lc6jEdsueJUK.jpg"
+  },
+  "shanks": {
+    "series": "onepiece",
+    "matchedName": "Shanks",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b727-wUJx7M1z5xON.png"
+  },
+  "robin": {
+    "series": "onepiece",
+    "matchedName": "Robin Nico",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b61-ywXUyyocEEqt.png"
+  },
+  "kaido": {
+    "series": "onepiece",
+    "matchedName": "Kaidou",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b46109-MT7Hm4Bk93In.png"
+  },
+  "mihawk": {
+    "series": "onepiece",
+    "matchedName": "Dracule Mihawk",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/n2064-OpnF4nLi6bvL.png"
+  },
+  "griffith": {
+    "series": "berserk",
+    "matchedName": "Griffith",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b424-Jfrsf8I7zBps.png"
+  },
+  "casca": {
+    "series": "berserk",
+    "matchedName": "Casca",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b423-AmVFCaJJOBsc.png"
+  },
+  "skullknight": {
+    "series": "berserk",
+    "matchedName": "The Skull Knight",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b7881-I6JM88ItFsnS.png"
+  },
+  "zodd": {
+    "series": "berserk",
+    "matchedName": "Zodd",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b600-nLLiWsK0GcVI.png"
+  },
+  "schierke": {
+    "series": "berserk",
+    "matchedName": "Schierke",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b7864-GYAwPktajKmt.png"
+  },
+  "serpico": {
+    "series": "berserk",
+    "matchedName": "Serpico",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b5059-wWVkoasyfJNk.png"
+  },
+  "farnese": {
+    "series": "berserk",
+    "matchedName": "Farnese de Vandimion",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b7857-W7WpcGlw2aeH.png"
+  },
+  "puck": {
+    "series": "berserk",
+    "matchedName": "Puck",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b5060-PWn2hc2nBy9J.jpg"
+  },
+  "judeau": {
+    "series": "berserk",
+    "matchedName": "Judeau",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b454-zAG2pjevq7OO.png"
+  },
+  "power": {
+    "series": "chainsawman",
+    "matchedName": "Power",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b137079-6yLEUYR3bmpr.png"
+  },
+  "aki": {
+    "series": "chainsawman",
+    "matchedName": "Aki Hayakawa",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b137081-TSrUR3mUJL6r.png"
+  },
+  "makima": {
+    "series": "chainsawman",
+    "matchedName": "Makima",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b137080-UHcynYNjb5ZU.png"
+  },
+  "pochita": {
+    "series": "chainsawman",
+    "matchedName": "Pochita",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b170266-bBXPkNJnd3mg.png"
+  },
+  "kishibe": {
+    "series": "chainsawman",
+    "matchedName": "Kishibe",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b144593-hdCTT9t54z0s.png"
+  },
+  "himeno": {
+    "series": "chainsawman",
+    "matchedName": "Himeno",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b144596-kvL6SD2litJu.png"
+  },
+  "reze": {
+    "series": "chainsawman",
+    "matchedName": "Reze",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b148740-ceAibPxLW8rR.png"
+  },
+  "kobeni": {
+    "series": "chainsawman",
+    "matchedName": "Kobeni Higashiyama",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b144594-0dbO1NSYeZ12.png"
+  },
+  "angeldevil": {
+    "series": "chainsawman",
+    "matchedName": "Tenshi no Akuma",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b152231-xNV2YsTRzEcS.png"
+  },
+  "eren": {
+    "series": "aot",
+    "matchedName": "Eren Yeager",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b40882-dsj7IP943WFF.jpg"
+  },
+  "mikasa": {
+    "series": "aot",
+    "matchedName": "Mikasa Ackerman",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b40881-F3gr1PkreDvj.png"
+  },
+  "armin": {
+    "series": "aot",
+    "matchedName": "Armin Arlert",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b46494-g7xYYuBtYPnO.png"
+  },
+  "erwin": {
+    "series": "aot",
+    "matchedName": "Erwin Smith",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b46496-Mu86MENd5wNB.png"
+  },
+  "hange": {
+    "series": "aot",
+    "matchedName": "Hange Zoe",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b71121-7R7CnQd3lHgt.png"
+  },
+  "reiner": {
+    "series": "aot",
+    "matchedName": "Reiner Braun",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b46484-P6A2GjNQn49F.png"
+  },
+  "annie": {
+    "series": "aot",
+    "matchedName": "Annie Leonhart",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b46490-tan274Ifc1Jf.jpg"
+  },
+  "zeke": {
+    "series": "aot",
+    "matchedName": "Zeke",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b125661-FiqFvAtNlL0v.png"
+  },
+  "jean": {
+    "series": "aot",
+    "matchedName": "Jean Kirstein",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b46498-ritqAj9FW6jX.png"
+  },
+  "vegeta": {
+    "series": "dragonball",
+    "matchedName": "Vegeta",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b913-NIFkKazWM8VO.png"
+  },
+  "gohan": {
+    "series": "dragonball",
+    "matchedName": "Gohan Son",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b2093-kdFZhqcNSsqW.png"
+  },
+  "piccolo": {
+    "series": "dragonball",
+    "matchedName": "Piccolo",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b914-KuS8AWjqBrqa.jpg"
+  },
+  "trunks": {
+    "series": "dragonball",
+    "matchedName": "Trunks",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b2707-YKWmn4q87oF8.png"
+  },
+  "frieza": {
+    "series": "dragonball",
+    "matchedName": "Freeza",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b3694-bDfOdSSdFfPv.png"
+  },
+  "cell": {
+    "series": "dragonball",
+    "matchedName": "Cell",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/3908.jpg"
+  },
+  "buu": {
+    "series": "dragonball",
+    "matchedName": "Majin Boo",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/1012.jpg"
+  },
+  "broly": {
+    "series": "dragonball",
+    "matchedName": "Broly",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b4945-iE59qIP7TxPu.png"
+  },
+  "beerus": {
+    "series": "dragonball",
+    "matchedName": "Beerus",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b76348-pGWrznfxgPIV.png"
+  },
+  "nezuko": {
+    "series": "demonslayer",
+    "matchedName": "Nezuko Kamado",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b127518-NRlq1CQ1v1ro.png"
+  },
+  "zenitsu": {
+    "series": "demonslayer",
+    "matchedName": "Zenitsu Agatsuma",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b129131-FZrQ7lSlxmEr.png"
+  },
+  "inosuke": {
+    "series": "demonslayer",
+    "matchedName": "Inosuke Hashibira",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/n129130-SJC0Kn1DU39E.jpg"
+  },
+  "rengoku": {
+    "series": "demonslayer",
+    "matchedName": "Kyoujurou Rengoku",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b129133-VlTPowwt68rJ.png"
+  },
+  "giyu": {
+    "series": "demonslayer",
+    "matchedName": "Giyuu Tomioka",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b130050-qsLThJs5VIbz.png"
+  },
+  "tengen": {
+    "series": "demonslayer",
+    "matchedName": "Tengen Uzui",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b136071-99Kexnnn2PiV.png"
+  },
+  "shinobu": {
+    "series": "demonslayer",
+    "matchedName": "Shinobu Kochou",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b136070-MC9LLxJsHyHE.png"
+  },
+  "akaza": {
+    "series": "demonslayer",
+    "matchedName": "Akaza",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b141694-0COi0GVXPuEn.png"
+  },
+  "muzan": {
+    "series": "demonslayer",
+    "matchedName": "Muzan Kibutsuji",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b129132-4nIZakUZ1o8W.jpg"
+  },
+  "yuji": {
+    "series": "jjk",
+    "matchedName": "Yuuji Itadori",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b127212-FVm2tD0erQ5B.png"
+  },
+  "megumi": {
+    "series": "jjk",
+    "matchedName": "Megumi Fushiguro",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b126635-L0y3I92JSUkN.png"
+  },
+  "nobara": {
+    "series": "jjk",
+    "matchedName": "Nobara Kugisaki",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b133700-f6sOO3TcgLV6.png"
+  },
+  "sukuna": {
+    "series": "jjk",
+    "matchedName": "Sukuna",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b133701-rCQuDpHr3UZL.png"
+  },
+  "yuta": {
+    "series": "jjk",
+    "matchedName": "Yuuta Okkotsu",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b129571-GHJk7gviHOOw.jpg"
+  },
+  "nanami": {
+    "series": "jjk",
+    "matchedName": "Kento Nanami",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b133704-8wLTGjc234q2.png"
+  },
+  "maki": {
+    "series": "jjk",
+    "matchedName": "Maki Zenin",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b134167-5TCytk45YByD.png"
+  },
+  "toji": {
+    "series": "jjk",
+    "matchedName": "Touji Fushiguro",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b162722-btzdghBizxKS.jpg"
+  },
+  "geto": {
+    "series": "jjk",
+    "matchedName": "Suguru Getou",
+    "artUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b133699-FCnXaISgazAi.png"
+  }
+}
