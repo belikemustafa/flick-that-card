@@ -192,6 +192,7 @@ export interface MatchState {
   turnsTaken: [number, number];
   players: [PlayerState, PlayerState];
   pendingReplacementFor: (0 | 1)[];
+  advanceTurnAfterReplacement: boolean;
   winner: 0 | 1 | null;
   weaknessRule: WeaknessRule;
   log: BattleLogEntry[];
