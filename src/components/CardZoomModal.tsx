@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { ELEMENT_META, SERIES_META } from '../data/types';
 import type { CardDefinition, CardStyleVariant } from '../types/game';
 import { PokemonA5Card } from './PokemonA5Card';
@@ -46,7 +46,8 @@ export const CardZoomModal: React.FC<CardZoomModalProps> = ({
     const handleClose = () => onClose();
     dialog.addEventListener('close', handleClose);
 
-    const supportsClosedBy = typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype;
+    const supportsClosedBy =
+      typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype;
     const handleBackdropClick = (event: MouseEvent) => {
       if (event.target !== dialog) return;
       const rect = dialog.getBoundingClientRect();
@@ -91,124 +92,107 @@ export const CardZoomModal: React.FC<CardZoomModalProps> = ({
     <dialog
       ref={dialogRef}
       {...({ closedby: 'any' } as Record<string, string>)}
-      aria-label={card ? `${card.name} A5 card inspector` : 'Card inspector'}
-      className="ftc-dialog m-auto bg-transparent p-3 sm:p-6 max-w-4xl w-[calc(100%-1.5rem)] text-slate-100 overflow-visible"
+      aria-label={card ? `${card.name} card details` : 'Card inspector'}
+      className="ftc-dialog m-auto bg-transparent p-2 sm:p-4 max-w-3xl w-[calc(100%-1rem)] text-[#111111] overflow-visible"
     >
       {card && (
-        <div className="relative rounded-2xl bg-slate-900/95 border border-slate-700/80 shadow-2xl p-4 sm:p-6 flex flex-col lg:flex-row items-center gap-6">
+        <div className="relative rounded-2xl bg-white border-2 border-[#111111] ftc-ink-shadow p-4 sm:p-5 max-h-[92dvh] overflow-y-auto flex flex-col md:flex-row items-center md:items-start gap-5">
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close card inspector"
-            className="absolute top-3 right-3 p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer"
+            className="absolute top-3 right-3 w-8 h-8 rounded-lg border-[1.5px] border-[#111111] bg-white hover:bg-zinc-100 flex items-center justify-center cursor-pointer z-20"
           >
             <X className="w-4 h-4" />
           </button>
 
-          {/* Left: Full A5 Collector Card */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Left: Clean A5 Card (Name + Art + Skills ONLY) */}
+          <div className="flex items-center gap-1.5 shrink-0">
             {onPrev && (
               <button
                 type="button"
                 onClick={onPrev}
                 aria-label="Previous card"
-                className="p-2 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-slate-100 cursor-pointer"
+                className="w-8 h-8 rounded-full border border-[#111111] bg-white hover:bg-zinc-100 flex items-center justify-center cursor-pointer"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
             )}
-            <PokemonA5Card key={card.id} card={card} variant={variant} size="lg" holoEnabled={holoEnabled} />
+            <PokemonA5Card
+              key={card.id}
+              card={card}
+              variant={variant}
+              size="md"
+              eagerArt
+              holoEnabled={holoEnabled}
+            />
             {onNext && (
               <button
                 type="button"
                 onClick={onNext}
                 aria-label="Next card"
-                className="p-2 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-slate-100 cursor-pointer"
+                className="w-8 h-8 rounded-full border border-[#111111] bg-white hover:bg-zinc-100 flex items-center justify-center cursor-pointer"
               >
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-4 h-4" />
               </button>
             )}
           </div>
 
-          {/* Right: Collector Breakdown */}
-          <div className="flex-1 min-w-0 space-y-4 w-full">
-            <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
-                  {SERIES_META[card.series].name}
+          {/* Right: Clean Limitless-TCG-Style Stats Sheet OUTSIDE the Card */}
+          <div className="flex-1 min-w-0 w-full space-y-3 text-xs pt-1">
+            <div className="border-b-2 border-[#111111] pb-2 pr-8">
+              <div className="text-base font-black leading-tight">
+                <span className="underline decoration-2 underline-offset-2">{card.name}</span>
+                <span className="font-semibold text-zinc-600">
+                  {' '}– {ELEMENT_META[card.type].label} – {card.hp} HP
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
-                  {card.rarity} • {card.number}
-                </span>
-                {card.isAceArt && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-400/30">
-                    <Sparkles className="w-3 h-3" /> Set Ace Illustration
-                  </span>
-                )}
               </div>
-              <h2 className="text-2xl font-black mt-2">{card.name}</h2>
-              <p className="text-sm text-slate-400">{card.subtitle}</p>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-xl bg-slate-800/80 border border-slate-700 p-2.5">
-                <div className="text-xs text-slate-400">Max HP</div>
-                <div className="text-lg font-black text-emerald-400">{card.hp}</div>
-              </div>
-              <div className="rounded-xl bg-slate-800/80 border border-slate-700 p-2.5">
-                <div className="text-xs text-slate-400">Speed</div>
-                <div className="text-lg font-black text-sky-400">{card.speed}/10</div>
-              </div>
-              <div className="rounded-xl bg-slate-800/80 border border-slate-700 p-2.5">
-                <div className="text-xs text-slate-400">Flick Cost</div>
-                <div className="text-lg font-black text-amber-300">{card.flickCost} EN</div>
+              <div className="text-zinc-600 mt-0.5 font-medium">
+                {SERIES_META[card.series].name} • {card.rarity} • {card.number} • Speed {card.speed}/10 • Flick Cost {card.flickCost}★
               </div>
             </div>
 
+            {/* Moves summary */}
             <div className="space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">3 Attacks</div>
               {card.attacks.map((atk, i) => (
-                <div key={i} className="rounded-xl bg-slate-800/70 border border-slate-700/80 px-3 py-2 flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="text-sm font-bold text-white">{atk.name}</div>
-                    <div className="text-xs text-slate-400">{atk.description}</div>
+                <div key={i} className="pb-1.5 border-b border-zinc-200 last:border-b-0">
+                  <div className="flex items-center justify-between gap-2 font-bold text-sm">
+                    <span>
+                      <span className="text-zinc-500 mr-1">{'★'.repeat(atk.cost)}</span>
+                      {atk.name}
+                    </span>
+                    <span className="font-black text-[#e11d48]">{atk.damage}</span>
                   </div>
-                  <div className="text-right shrink-0">
-                    <div className="text-sm font-black text-amber-300">{atk.damage} DMG</div>
-                    <div className="text-xs text-slate-400">{atk.cost} EN</div>
-                  </div>
+                  <p className="text-zinc-600 mt-0.5">{atk.description}</p>
                 </div>
               ))}
-            </div>
 
-            <div className="rounded-xl bg-cyan-500/15 border border-cyan-400/40 px-3 py-2.5 flex items-center justify-between gap-2">
-              <div>
-                <div className="text-xs font-black uppercase text-cyan-300">Defend Skill • {card.defend.name}</div>
-                <div className="text-xs text-cyan-100 mt-0.5">{card.defend.description}</div>
-              </div>
-              <div className="text-right shrink-0">
-                <div className="text-sm font-black text-cyan-200">{card.defend.shield} BLK</div>
-                <div className="text-xs text-cyan-300">1 EN</div>
+              <div className="rounded-xl bg-sky-50 border border-sky-300 px-3 py-2">
+                <div className="flex items-center justify-between font-black text-sky-950">
+                  <span>DEFEND • {card.defend.name}</span>
+                  <span>{card.defend.shield} BLK • 1 EN</span>
+                </div>
+                <p className="text-sky-800 mt-0.5">{card.defend.description}</p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-slate-300">
+            {/* Matchup footer outside card */}
+            <div className="pt-2 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-2 text-zinc-700">
               <span>
-                Type: <strong className="text-white">{ELEMENT_META[card.type].label}</strong> • Weak:{' '}
-                <strong className="text-rose-300">{ELEMENT_META[card.weakness].label}</strong> • Resists:{' '}
-                <strong className="text-emerald-300">{ELEMENT_META[card.resistance].label}</strong>
+                Weakness: <strong className="text-[#e11d48]">{ELEMENT_META[card.weakness].symbol} {ELEMENT_META[card.weakness].label}</strong> •
+                Resists: <strong className="text-emerald-700">{ELEMENT_META[card.resistance].symbol} {ELEMENT_META[card.resistance].label} (-20)</strong>
               </span>
               {onAddToSquad && (
                 <button
                   type="button"
                   onClick={() => onAddToSquad(card.id)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-black cursor-pointer ${
                     inSquad
-                      ? 'bg-emerald-600/30 text-emerald-200 border border-emerald-400/50'
-                      : 'bg-indigo-600 hover:bg-indigo-500 text-white'
+                      ? 'bg-emerald-100 text-emerald-900 border border-emerald-400'
+                      : 'bg-[#111111] hover:bg-zinc-800 text-white'
                   }`}
                 >
-                  {inSquad ? 'In Active Squad ✓' : 'Add to Squad'}
+                  {inSquad ? 'In Squad ✓' : 'Add to Squad'}
                 </button>
               )}
             </div>

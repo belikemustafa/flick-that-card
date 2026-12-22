@@ -2,26 +2,27 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
-  body {
+  html,
+  body,
+  #root {
+    height: 100%;
     margin: 0;
-    min-height: 100dvh;
-    background:
-      radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.14), transparent 42%),
-      radial-gradient(circle at 82% 10%, rgba(236, 72, 153, 0.1), transparent 38%),
-      #090d16;
+    background-color: #ffffff;
+    color: #111111;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 }
 
-/* True A5 trading card proportion: 148mm x 210mm */
+/* True A5 proportion (148mm x 210mm) */
 .ftc-a5 {
   aspect-ratio: 148 / 210;
 }
 
 .ftc-perspective {
-  perspective: 1200px;
+  perspective: 1100px;
 }
 
 .ftc-card-3d {
@@ -29,63 +30,89 @@
   will-change: transform;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ftc-card-3d {
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-  }
-
-  .ftc-flick-up {
-    animation: ftcFlickUp 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .ftc-flick-down {
-    animation: ftcFlickDown 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .ftc-hit-shake {
-    animation: ftcHitShake 0.42s ease-out;
-  }
-
-  .ftc-shield-pulse {
-    animation: ftcShieldPulse 0.5s ease-out;
-  }
-
-  .ftc-float-callout {
-    animation: ftcFloatCallout 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
+/* Crisp subtle Manga Ink print shadows (D + B aesthetic) */
+.ftc-ink-shadow-xs {
+  box-shadow: 2px 2px 0 #111111;
 }
 
-@keyframes ftcFlickUp {
-  0% { transform: translateY(0) rotate(0deg) scale(1); }
-  22% { transform: translateY(10px) rotate(-2deg) scale(0.97); }
-  58% { transform: translateY(-28px) rotate(3deg) scale(1.04); }
-  100% { transform: translateY(0) rotate(0deg) scale(1); }
+.ftc-ink-shadow {
+  box-shadow: 3px 3px 0 #111111;
 }
 
-@keyframes ftcFlickDown {
-  0% { transform: translateY(0) rotate(0deg) scale(1); }
-  22% { transform: translateY(-10px) rotate(2deg) scale(0.97); }
-  58% { transform: translateY(26px) rotate(-3deg) scale(1.04); }
-  100% { transform: translateY(0) rotate(0deg) scale(1); }
+/* Pokémon TCG Pocket Lugia-ex style grooved rainbow prismatic border */
+.ftc-rainbow-border {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.24) 0px,
+      rgba(255, 255, 255, 0.24) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    conic-gradient(
+      from 215deg at 50% 50%,
+      #7c3aed,
+      #ec4899,
+      #f59e0b,
+      #fde047,
+      #4ade80,
+      #22d3ee,
+      #3b82f6,
+      #8b5cf6,
+      #ec4899,
+      #7c3aed
+    );
+  box-shadow:
+    0 12px 28px -10px rgba(17, 17, 17, 0.38),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.72),
+    inset 0 0 0 3.5px rgba(17, 17, 17, 0.22);
 }
 
-@keyframes ftcHitShake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px) rotate(-1.5deg); }
-  45% { transform: translateX(7px) rotate(1.5deg); }
-  70% { transform: translateX(-4px); }
+/* Metallic silver grooved frame for Standard / Silver style */
+.ftc-silver-border {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.35) 0px,
+      rgba(255, 255, 255, 0.35) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(145deg, #f3f4f6 0%, #9ca3af 30%, #ffffff 54%, #94a3b8 80%, #e5e7eb 100%);
+  box-shadow:
+    0 12px 24px -10px rgba(17, 17, 17, 0.32),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
 }
 
-@keyframes ftcShieldPulse {
-  0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); }
-  100% { box-shadow: 0 0 0 18px rgba(56, 189, 248, 0); }
+/* Pokémon TCG Pocket white-halo dark text floating cleanly over full artwork */
+.ftc-pocket-title {
+  color: #111111;
+  -webkit-text-stroke: 3.5px rgba(255, 255, 255, 0.96);
+  paint-order: stroke fill;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
-@keyframes ftcFloatCallout {
-  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.85); }
-  18% { opacity: 1; transform: translate(-50%, -6px) scale(1.08); }
-  80% { opacity: 1; transform: translate(-50%, -22px) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -34px) scale(0.95); }
+.ftc-pocket-move {
+  color: #0f172a;
+  -webkit-text-stroke: 3px rgba(255, 255, 255, 0.95);
+  paint-order: stroke fill;
+  text-shadow:
+    0 1px 2px rgba(255, 255, 255, 0.95),
+    0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.ftc-pocket-desc {
+  color: #111827;
+  -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.96);
+  paint-order: stroke fill;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.92);
+}
+
+/* Slanted EX / Defend ribbon inspired by Pokémon TCG Pocket bottom rule ribbon */
+.ftc-defend-ribbon {
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
 }
 
 /* Holo foil overlay */
@@ -95,10 +122,10 @@
   pointer-events: none;
   opacity: 0;
   background:
-    radial-gradient(circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 32%, transparent 65%),
-    linear-gradient(125deg, rgba(255, 80, 180, 0.16) 0%, rgba(80, 220, 255, 0.18) 35%, rgba(255, 230, 90, 0.18) 68%, rgba(160, 110, 255, 0.16) 100%);
+    radial-gradient(circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 32%, transparent 65%),
+    linear-gradient(125deg, rgba(255, 90, 180, 0.14) 0%, rgba(80, 220, 255, 0.16) 35%, rgba(255, 230, 90, 0.16) 68%, rgba(160, 110, 255, 0.14) 100%);
   mix-blend-mode: screen;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.22s ease;
   z-index: 20;
 }
 
@@ -106,8 +133,67 @@
   opacity: 1;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .ftc-card-3d {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  }
+
+  .ftc-flick-up {
+    animation: ftcFlickUp 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ftc-flick-down {
+    animation: ftcFlickDown 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ftc-hit-shake {
+    animation: ftcHitShake 0.38s ease-out;
+  }
+
+  .ftc-shield-pulse {
+    animation: ftcShieldPulse 0.48s ease-out;
+  }
+
+  .ftc-float-callout {
+    animation: ftcFloatCallout 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@keyframes ftcFlickUp {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(8px) rotate(-1.8deg) scale(0.98); }
+  60% { transform: translateY(-22px) rotate(2.2deg) scale(1.03); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes ftcFlickDown {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(-8px) rotate(1.8deg) scale(0.98); }
+  60% { transform: translateY(20px) rotate(-2.2deg) scale(1.03); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes ftcHitShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-7px) rotate(-1.2deg); }
+  50% { transform: translateX(6px) rotate(1.2deg); }
+  75% { transform: translateX(-3px); }
+}
+
+@keyframes ftcShieldPulse {
+  0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.55); }
+  100% { box-shadow: 0 0 0 16px rgba(2, 132, 199, 0); }
+}
+
+@keyframes ftcFloatCallout {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.88); }
+  18% { opacity: 1; transform: translate(-50%, -6px) scale(1.06); }
+  80% { opacity: 1; transform: translate(-50%, -20px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -30px) scale(0.96); }
+}
+
 /* Native dialog backdrop styling */
 dialog.ftc-dialog::backdrop {
-  background: rgba(3, 7, 18, 0.8);
-  backdrop-filter: blur(6px);
+  background: rgba(17, 17, 17, 0.62);
+  backdrop-filter: blur(4px);
 }

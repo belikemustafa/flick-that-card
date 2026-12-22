@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Layers, Settings, Sparkles, Swords, Trophy, Users } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { playSfx } from './audio/sfx';
 import { BattleArena } from './components/BattleArena';
 import { CardVault } from './components/CardVault';
@@ -99,82 +99,63 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-dvh flex flex-col">
-      {/* Clean, Simple Top Navigation Bar */}
-      <header className="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-          {/* Brand */}
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-amber-400 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-sm sm:text-base font-black tracking-tight text-white truncate">
-                Flick That Card <span className="text-indigo-400">(FTC)</span>
-              </div>
-              <div className="hidden sm:block text-[11px] text-slate-400 leading-none">
-                8 Anime Sets • 80 A5 Cards • 3v3 Tactical Arena
-              </div>
-            </div>
-          </div>
-
-          {/* 3 Clean View Tabs */}
-          <nav aria-label="Primary navigation" className="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+    <div className="h-dvh w-full overflow-hidden flex flex-col bg-white text-[#111111]">
+      {/* Slim Clean White Studio + Manga Ink Top Bar (44px) */}
+      <header className="h-11 px-3 sm:px-4 border-b-2 border-[#111111] bg-white flex items-center justify-between gap-2 shrink-0 z-20">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="px-2 py-0.5 bg-[#111111] text-white text-xs font-black tracking-wider">
+            FTC
+          </span>
+          <nav aria-label="Primary navigation" className="flex items-center gap-1">
             {([
-              { id: 'arena', label: 'Arena', icon: Swords },
-              { id: 'vault', label: 'Vault (80)', icon: Layers },
-              { id: 'builder', label: 'Squads', icon: Users },
-            ] as { id: ActiveTab; label: string; icon: React.ComponentType<{ className?: string }> }[]).map(
-              (item) => {
-                const Icon = item.icon;
-                const active = tab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setTab(item.id);
-                      playSfx('click', settings.soundEnabled, settings.soundVolume);
-                    }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-indigo-600 text-white shadow'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-800'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              }
-            )}
+              { id: 'arena', label: 'Arena' },
+              { id: 'vault', label: 'Vault' },
+              { id: 'builder', label: 'Squads' },
+            ] as { id: ActiveTab; label: string }[]).map((item) => {
+              const active = tab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setTab(item.id);
+                    playSfx('click', settings.soundEnabled, settings.soundVolume);
+                  }}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#111111] text-white'
+                      : 'text-zinc-600 hover:bg-zinc-100 hover:text-[#111111]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </nav>
+        </div>
 
-          {/* Record Pill + Settings Sidebar Trigger */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300">
-              <Trophy className="w-3.5 h-3.5 text-amber-400" />
-              <span>
-                {stats.wins}W – {stats.losses}L
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Open Settings Sidebar"
-              aria-expanded={sidebarOpen}
-              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-100 flex items-center gap-1.5 cursor-pointer"
-            >
-              <Settings className="w-4 h-4 text-indigo-400" />
-              <span className="hidden sm:inline">Settings</span>
-            </button>
-          </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="text-xs font-bold text-zinc-600 tabular-nums">
+            {stats.wins}W–{stats.losses}L
+          </span>
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open Settings Sidebar"
+            aria-expanded={sidebarOpen}
+            className="w-8 h-8 rounded-lg border-[1.5px] border-[#111111] bg-white hover:bg-zinc-100 ftc-ink-shadow-xs flex items-center justify-center text-[#111111] cursor-pointer"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-5">
+      {/* Main View: Arena is strictly 100% single-screen (no scroll); Vault & Squads scroll internally */}
+      <main
+        className={`flex-1 min-h-0 w-full ${
+          tab === 'arena' ? 'overflow-hidden' : 'overflow-y-auto'
+        }`}
+      >
         {tab === 'arena' && (
           <BattleArena
             playerSquadIds={activeSquadIds}
@@ -185,25 +166,29 @@ export const App: React.FC = () => {
         )}
 
         {tab === 'vault' && (
-          <CardVault
-            cardStyle={settings.cardStyle}
-            holoEnabled={settings.holoTiltEnabled}
-            activeSquadIds={activeSquadIds}
-            onQuickAddToSquad={handleQuickAddFromVault}
-          />
+          <div className="max-w-6xl mx-auto px-3 sm:px-5 py-4">
+            <CardVault
+              cardStyle={settings.cardStyle}
+              holoEnabled={settings.holoTiltEnabled}
+              activeSquadIds={activeSquadIds}
+              onQuickAddToSquad={handleQuickAddFromVault}
+            />
+          </div>
         )}
 
         {tab === 'builder' && (
-          <SquadBuilder
-            activeSquadIds={activeSquadIds}
-            savedSquads={savedSquads}
-            cardStyle={settings.cardStyle}
-            holoEnabled={settings.holoTiltEnabled}
-            onUpdateActiveSquad={handleUpdateSquad}
-            onSaveSquad={handleSaveSquad}
-            onDeleteSavedSquad={handleDeleteSavedSquad}
-            onLaunchBattle={() => setTab('arena')}
-          />
+          <div className="max-w-5xl mx-auto px-3 sm:px-5 py-4">
+            <SquadBuilder
+              activeSquadIds={activeSquadIds}
+              savedSquads={savedSquads}
+              cardStyle={settings.cardStyle}
+              holoEnabled={settings.holoTiltEnabled}
+              onUpdateActiveSquad={handleUpdateSquad}
+              onSaveSquad={handleSaveSquad}
+              onDeleteSavedSquad={handleDeleteSavedSquad}
+              onLaunchBattle={() => setTab('arena')}
+            />
+          </div>
         )}
       </main>
 
