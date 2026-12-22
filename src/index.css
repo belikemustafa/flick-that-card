@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.14), transparent 42%),
+      radial-gradient(circle at 82% 10%, rgba(236, 72, 153, 0.1), transparent 38%),
+      #090d16;
+  }
+}
+
+/* True A5 trading card proportion: 148mm x 210mm */
+.ftc-a5 {
+  aspect-ratio: 148 / 210;
+}
+
+.ftc-perspective {
+  perspective: 1200px;
+}
+
+.ftc-card-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ftc-card-3d {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  }
+
+  .ftc-flick-up {
+    animation: ftcFlickUp 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ftc-flick-down {
+    animation: ftcFlickDown 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ftc-hit-shake {
+    animation: ftcHitShake 0.42s ease-out;
+  }
+
+  .ftc-shield-pulse {
+    animation: ftcShieldPulse 0.5s ease-out;
+  }
+
+  .ftc-float-callout {
+    animation: ftcFloatCallout 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@keyframes ftcFlickUp {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  22% { transform: translateY(10px) rotate(-2deg) scale(0.97); }
+  58% { transform: translateY(-28px) rotate(3deg) scale(1.04); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes ftcFlickDown {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  22% { transform: translateY(-10px) rotate(2deg) scale(0.97); }
+  58% { transform: translateY(26px) rotate(-3deg) scale(1.04); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes ftcHitShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-1.5deg); }
+  45% { transform: translateX(7px) rotate(1.5deg); }
+  70% { transform: translateX(-4px); }
+}
+
+@keyframes ftcShieldPulse {
+  0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); }
+  100% { box-shadow: 0 0 0 18px rgba(56, 189, 248, 0); }
+}
+
+@keyframes ftcFloatCallout {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.85); }
+  18% { opacity: 1; transform: translate(-50%, -6px) scale(1.08); }
+  80% { opacity: 1; transform: translate(-50%, -22px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -34px) scale(0.95); }
+}
+
+/* Holo foil overlay */
+.ftc-foil-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 32%, transparent 65%),
+    linear-gradient(125deg, rgba(255, 80, 180, 0.16) 0%, rgba(80, 220, 255, 0.18) 35%, rgba(255, 230, 90, 0.18) 68%, rgba(160, 110, 255, 0.16) 100%);
+  mix-blend-mode: screen;
+  transition: opacity 0.25s ease;
+  z-index: 20;
+}
+
+.ftc-card-3d:hover .ftc-foil-overlay {
+  opacity: 1;
+}
+
+/* Native dialog backdrop styling */
+dialog.ftc-dialog::backdrop {
+  background: rgba(3, 7, 18, 0.8);
+  backdrop-filter: blur(6px);
+}
