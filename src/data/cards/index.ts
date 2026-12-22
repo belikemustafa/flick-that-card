@@ -46,9 +46,8 @@ export const PRESET_SQUADS: PresetSquad[] = [
 ];
 
 export function getCardById(id: string): CardDefinition {
-  const card = CARDS_BY_ID[id];
-  if (!card) {
+  if (!Object.hasOwn(CARDS_BY_ID, id)) {
     throw new Error(`Unknown card ID: ${id}`);
   }
-  return card;
+  return CARDS_BY_ID[id];
 }

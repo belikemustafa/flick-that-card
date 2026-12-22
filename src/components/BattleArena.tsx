@@ -66,8 +66,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
     createMatch(playerSquadIds, enemySquadIds, settings)
   );
 
-  // Busy lock prevents double-click / multi-flick race conditions (Review Focus #3)
+  // Busy lock + synchronous ref prevents double-click / multi-flick race conditions (Review Focus #3)
   const [isBusy, setIsBusy] = useState(false);
+  const busyRef = useRef(false);
+  const actionTimerRef = useRef<number | null>(null);
+  const matchGenRef = useRef(0);
   const [flickedActor, setFlickedActor] = useState<0 | 1 | null>(null);
   const [hitTarget, setHitTarget] = useState<0 | 1 | null>(null);
   const [shieldTarget, setShieldTarget] = useState<0 | 1 | null>(null);
@@ -78,6 +81,15 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
 
   const dragStartY = useRef<number | null>(null);
   const reportedMatchRef = useRef(false);
+
+  const clearPendingActionTimer = () => {
+    if (actionTimerRef.current !== null) {
+      window.clearTimeout(actionTimerRef.current);
+      actionTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => clearPendingActionTimer, []);
 
   const animDelayMs =
     settings.animationSpeed === 'reduced' ? 90 : settings.animationSpeed === 'fast' ? 240 : 480;
@@ -99,7 +111,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
   useEffect(() => {
     if (lastResetKey.current !== resetKey) {
       lastResetKey.current = resetKey;
+      matchGenRef.current += 1;
+      clearPendingActionTimer();
       reportedMatchRef.current = false;
+      busyRef.current = false;
       setIsBusy(false);
       setFlickPrimed(false);
       setPassVeilFor(null);
@@ -117,9 +132,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
   }, [match.phase, match.winner, match.players, onMatchFinished, settings.soundEnabled, settings.soundVolume]);
 
   // Trigger visual/audio feedback whenever match.lastAction changes
+  const lastPlayedActionIdRef = useRef<number | null>(null);
   useEffect(() => {
     const act = match.lastAction;
-    if (!act) return;
+    if (!act || lastPlayedActionIdRef.current === act.id) return;
+    lastPlayedActionIdRef.current = act.id;
 
     if (act.kind === 'attack' || act.kind === 'ultimate' || act.kind === 'ko') {
       setFlickedActor(act.actor);
@@ -154,10 +171,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
     if (match.phase === 'needs_replacement') {
       const nextWho = match.pendingReplacementFor[0];
       if (nextWho !== undefined && match.players[nextWho].isAi) {
+        busyRef.current = true;
         setIsBusy(true);
         const timer = window.setTimeout(() => {
           const benchIdx = chooseAiReplacement(match, nextWho, settings.aiDifficulty);
           setMatch((curr) => selectReplacement(curr, nextWho, benchIdx));
+          busyRef.current = false;
           setIsBusy(false);
         }, aiThinkMs);
         return () => window.clearTimeout(timer);
@@ -167,6 +186,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
 
     // AI action turn
     if (match.phase === 'playing' && match.players[match.activePlayer].isAi) {
+      busyRef.current = true;
       setIsBusy(true);
       const timer = window.setTimeout(() => {
         const decision = chooseAiAction(match, settings.aiDifficulty);
@@ -177,6 +197,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
           if (decision.type === 'swap') return executeTagSwap(curr, decision.benchIndex);
           return executeCharge(curr);
         });
+        busyRef.current = false;
         setIsBusy(false);
       }, aiThinkMs);
       return () => window.clearTimeout(timer);
@@ -185,9 +206,14 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
 
   const startFreshMatch = (nextEnemyId?: string) => {
     const resolvedEnemyId = nextEnemyId ?? enemyPresetId;
+    matchGenRef.current += 1;
+    clearPendingActionTimer();
+    lastResetKey.current = `${playerSquadIds.join('|')}__${resolvedEnemyId}__${settings.matchMode}`;
     if (nextEnemyId) setEnemyPresetId(nextEnemyId);
     const enemyPreset = PRESET_SQUADS.find((p) => p.id === resolvedEnemyId) ?? PRESET_SQUADS[1];
     reportedMatchRef.current = false;
+    lastPlayedActionIdRef.current = null;
+    busyRef.current = false;
     setIsBusy(false);
     setFlickPrimed(false);
     setPassVeilFor(null);
@@ -220,23 +246,36 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
     passVeilFor === null;
 
   const applyHumanTurnAction = (updater: (curr: MatchState) => MatchState, endsTurn: boolean) => {
-    if (!isHumanTurn) return;
+    if (!isHumanTurn || busyRef.current) return;
+    busyRef.current = true;
     setIsBusy(true);
     setFlickPrimed(false);
 
+    const genAtAction = matchGenRef.current;
     const prevActor = match.activePlayer;
-    const next = updater(match);
-    setMatch(next);
+    let nextActor: 0 | 1 = prevActor;
+    let nextPhase: MatchState['phase'] = match.phase;
 
-    window.setTimeout(() => {
+    setMatch((curr) => {
+      const next = updater(curr);
+      nextActor = next.activePlayer;
+      nextPhase = next.phase;
+      return next;
+    });
+
+    clearPendingActionTimer();
+    actionTimerRef.current = window.setTimeout(() => {
+      actionTimerRef.current = null;
+      if (matchGenRef.current !== genAtAction) return;
+      busyRef.current = false;
       setIsBusy(false);
       if (
         endsTurn &&
         settings.matchMode === 'local2p' &&
-        next.phase === 'playing' &&
-        next.activePlayer !== prevActor
+        nextPhase === 'playing' &&
+        nextActor !== prevActor
       ) {
-        setPassVeilFor(next.activePlayer);
+        setPassVeilFor(nextActor);
       }
     }, Math.min(260, animDelayMs));
   };
@@ -419,6 +458,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
             {/* Opponent Active A5 Card */}
             <div className="relative order-1 md:order-2">
               <PokemonA5Card
+                key={topCard.id}
                 card={topCard}
                 variant={settings.cardStyle}
                 size={cardSize}
@@ -487,6 +527,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                 }}
               >
                 <PokemonA5Card
+                  key={bottomCard.id}
                   card={bottomCard}
                   variant={settings.cardStyle}
                   size={cardSize}

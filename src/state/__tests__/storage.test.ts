@@ -99,4 +99,44 @@ describe('Defensive localStorage Persistence (Review Focus #4)', () => {
     expect(loadSettings(store).cardStyle).toBe('fullart');
     expect(loadStats(store).wins).toBe(0);
   });
+
+  it('rejects Object.prototype property names like toString/constructor/valueOf in squads and favorites', () => {
+    store.setItem('ftc.activeSquad.v1', JSON.stringify(['toString', 'constructor', 'valueOf']));
+    const active = loadActiveSquadIds(store);
+    expect(active).not.toContain('toString');
+    expect(active).toHaveLength(3);
+
+    store.setItem(
+      'ftc.stats.v1',
+      JSON.stringify({ wins: 1, losses: 0, koCount: 3, matchesPlayed: 1, favorites: ['toString', 'gojo'] })
+    );
+    expect(loadStats(store).favorites).toEqual(['gojo']);
+  });
+
+  it('recovers cleanly when Storage getItem/setItem/removeItem throw SecurityError', () => {
+    const throwingStore: Storage = {
+      get length() {
+        return 0;
+      },
+      clear: () => {
+        throw new Error('SecurityError');
+      },
+      getItem: () => {
+        throw new Error('SecurityError');
+      },
+      key: () => null,
+      removeItem: () => {
+        throw new Error('SecurityError');
+      },
+      setItem: () => {
+        throw new Error('SecurityError');
+      },
+    };
+
+    expect(() => loadSettings(throwingStore)).not.toThrow();
+    expect(() => loadActiveSquadIds(throwingStore)).not.toThrow();
+    expect(() => loadSavedSquads(throwingStore)).not.toThrow();
+    expect(() => loadStats(throwingStore)).not.toThrow();
+    expect(() => resetAllSavedData(throwingStore)).not.toThrow();
+  });
 });

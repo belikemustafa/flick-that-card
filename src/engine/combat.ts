@@ -691,8 +691,10 @@ export function executeTagSwap(prevState: MatchState, benchIndex: number): Match
 
   const cost = check.cost ?? 0;
   player.energy -= cost;
-  if (player.slotBuffs.freeSwapReady) {
+  const usedFreeSwap = player.slotBuffs.freeSwapReady;
+  if (usedFreeSwap) {
     player.slotBuffs.freeSwapReady = false;
+    player.slotBuffs.shield += 25;
   }
 
   // Clear Stagger on swap; Burn & Bleed remain paused on bench; Active-slot buffs persist!
@@ -703,7 +705,7 @@ export function executeTagSwap(prevState: MatchState, benchIndex: number): Match
   appendLog(
     state,
     actorIdx,
-    `${player.name} flick-swapped ${outgoingCard.name} out for ${incomingCard.name} (${cost === 0 ? 'Free Swap' : `${cost} EN`}).`,
+    `${player.name} flick-swapped ${outgoingCard.name} out for ${incomingCard.name} (${usedFreeSwap ? 'Free Swap, +25 Cover Shield' : `${cost} EN`}).`,
     'swap'
   );
 

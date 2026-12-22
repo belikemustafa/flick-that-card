@@ -117,7 +117,7 @@ export const CardZoomModal: React.FC<CardZoomModalProps> = ({
                 <ChevronLeft className="w-5 h-5" />
               </button>
             )}
-            <PokemonA5Card card={card} variant={variant} size="lg" holoEnabled={holoEnabled} />
+            <PokemonA5Card key={card.id} card={card} variant={variant} size="lg" holoEnabled={holoEnabled} />
             {onNext && (
               <button
                 type="button"

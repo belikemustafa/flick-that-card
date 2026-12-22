@@ -153,6 +153,7 @@ describe('Combat Resolution: Weakness, Resistance, Quick Strike, Shield, Pierce 
     const afterSwap = executeTagSwap(backToP0, 1);
     expect(afterSwap.players[0].energy).toBe(energyBeforeSwap); // 0 energy spent!
     expect(afterSwap.players[0].activeIndex).toBe(1); // Naruto now active
+    expect(afterSwap.players[0].slotBuffs.shield).toBeGreaterThanOrEqual(25); // Cover shield protects incoming teammate!
     expect(afterSwap.activePlayer).toBe(0); // Tag Swap does NOT end turn!
     expect(afterSwap.players[0].swappedThisTurn).toBe(true);
     expect(canTagSwap(afterSwap, 2).allowed).toBe(false); // Max 1 swap per turn

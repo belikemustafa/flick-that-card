@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ELEMENT_META, SERIES_META } from '../data/types';
 import type { CardDefinition, CardStyleVariant, FighterStatuses } from '../types/game';
 
@@ -30,6 +30,7 @@ const SIZE_CLASSES: Record<NonNullable<PokemonA5CardProps['size']>, string> = {
 };
 
 function FallbackArtwork({ card }: { card: CardDefinition }) {
+  const uid = useId().replace(/:/g, '');
   const el = ELEMENT_META[card.type];
   const series = SERIES_META[card.series];
   const initials = card.name
@@ -47,14 +48,14 @@ function FallbackArtwork({ card }: { card: CardDefinition }) {
       aria-label={`${card.name} stylized emblem artwork`}
     >
       <defs>
-        <radialGradient id={`fb-${card.id}`} cx="50%" cy="42%" r="60%">
+        <radialGradient id={`fb-${card.id}-${uid}`} cx="50%" cy="42%" r="60%">
           <stop offset="0%" stopColor={el.color} stopOpacity="0.85" />
           <stop offset="60%" stopColor={series.accent} stopOpacity="0.35" />
           <stop offset="100%" stopColor="#090d16" stopOpacity="1" />
         </radialGradient>
       </defs>
       <rect width="400" height="300" fill="#0b1120" />
-      <rect width="400" height="300" fill={`url(#fb-${card.id})`} />
+      <rect width="400" height="300" fill={`url(#fb-${card.id}-${uid})`} />
       <circle cx="200" cy="138" r="78" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="3" strokeDasharray="8 6" />
       <circle cx="200" cy="138" r="56" fill="rgba(9,13,22,0.72)" stroke={el.color} strokeWidth="4" />
       <text x="200" y="152" textAnchor="middle" fill="#ffffff" fontSize="42" fontWeight="900" fontFamily="system-ui, sans-serif">
@@ -92,6 +93,10 @@ function CardArtwork({
 }) {
   const [failed, setFailed] = useState(false);
 
+  useEffect(() => {
+    setFailed(false);
+  }, [card.artUrl]);
+
   if (failed) {
     return (
       <div className={className}>
@@ -102,6 +107,7 @@ function CardArtwork({
 
   return (
     <img
+      key={card.artUrl}
       src={card.artUrl}
       alt={`${card.name} — ${SERIES_META[card.series].name}`}
       loading="lazy"
@@ -457,9 +463,9 @@ export const PokemonA5Card: React.FC<PokemonA5CardProps> = ({
               </div>
             </div>
 
-            {/* Framed Artwork Window */}
+            {/* Framed Artwork Window (flex-1 keeps total height cleanly inside A5 frame) */}
             <div
-              className={`relative rounded overflow-hidden aspect-[4/3] bg-slate-950 shrink-0 ${
+              className={`relative rounded overflow-hidden flex-1 min-h-[72px] bg-slate-950 ${
                 variant === 'classic'
                   ? 'border-[3px] border-[#e6be4c] shadow-md'
                   : variant === 'silver'
@@ -491,7 +497,7 @@ export const PokemonA5Card: React.FC<PokemonA5CardProps> = ({
 
             {/* Info Strip */}
             <div
-              className={`my-1 px-2 py-0.5 rounded text-center text-[11px] font-bold truncate ${
+              className={`my-1 px-2 py-0.5 rounded text-center text-[10px] font-bold truncate shrink-0 ${
                 variant === 'classic'
                   ? 'bg-gradient-to-r from-[#d4a938] via-[#f6de86] to-[#d4a938] text-black border border-[#96721a]'
                   : variant === 'silver'
@@ -503,11 +509,11 @@ export const PokemonA5Card: React.FC<PokemonA5CardProps> = ({
             </div>
 
             {/* 3 Attacks */}
-            <div className="space-y-1 flex-1">
+            <div className="space-y-1 shrink-0">
               {card.attacks.map((atk, idx) => (
                 <div
                   key={idx}
-                  className={`rounded px-1.5 py-1 ${
+                  className={`rounded px-1.5 py-0.5 ${
                     variant === 'classic'
                       ? 'border-b border-black/20 last:border-b-0'
                       : variant === 'silver'
@@ -518,12 +524,12 @@ export const PokemonA5Card: React.FC<PokemonA5CardProps> = ({
                   <div className="flex items-center justify-between gap-1">
                     <div className="flex items-center gap-1 min-w-0">
                       <EnergyPips count={atk.cost} color={el.color} symbol={el.symbol} compact={isCompact} />
-                      <span className={`${isCompact ? 'text-[11px]' : 'text-xs'} font-black truncate ml-0.5`}>
+                      <span className={`${isCompact ? 'text-[10px]' : 'text-xs'} font-black truncate ml-0.5`}>
                         {atk.name}
                       </span>
                     </div>
                     <span
-                      className={`${isCompact ? 'text-xs' : 'text-sm'} font-black shrink-0 tabular-nums ${
+                      className={`${isCompact ? 'text-[11px]' : 'text-xs'} font-black shrink-0 tabular-nums ${
                         variant === 'gold' ? 'text-[#f5cc67]' : ''
                       }`}
                     >
@@ -532,7 +538,7 @@ export const PokemonA5Card: React.FC<PokemonA5CardProps> = ({
                   </div>
                   {!isCompact && (
                     <p
-                      className={`text-[11px] leading-snug truncate mt-0.5 ${
+                      className={`text-[10px] leading-tight truncate ${
                         variant === 'gold' ? 'text-[#d6c298]' : 'text-black/75'
                       }`}
                     >
@@ -545,7 +551,7 @@ export const PokemonA5Card: React.FC<PokemonA5CardProps> = ({
 
             {/* 1 Defend Skill */}
             <div
-              className={`mt-1 rounded px-2 py-1 ${
+              className={`mt-1 rounded px-1.5 py-1 shrink-0 ${
                 variant === 'classic'
                   ? 'bg-white/80 border-2 border-blue-700/80 text-slate-900'
                   : variant === 'silver'
@@ -556,7 +562,7 @@ export const PokemonA5Card: React.FC<PokemonA5CardProps> = ({
               <div className="flex items-center justify-between gap-1">
                 <div className="flex items-center gap-1 min-w-0">
                   <span
-                    className={`px-1 py-0.5 rounded text-[10px] font-black uppercase shrink-0 ${
+                    className={`px-1 py-0.5 rounded text-[9px] font-black uppercase shrink-0 ${
                       variant === 'classic'
                         ? 'bg-blue-700 text-white'
                         : 'bg-emerald-400 text-emerald-950'
@@ -564,32 +570,32 @@ export const PokemonA5Card: React.FC<PokemonA5CardProps> = ({
                   >
                     DEF
                   </span>
-                  <span className={`${isCompact ? 'text-[11px]' : 'text-xs'} font-black truncate`}>
+                  <span className={`${isCompact ? 'text-[10px]' : 'text-xs'} font-black truncate`}>
                     {card.defend.name}
                   </span>
                 </div>
-                <span className="text-xs font-black shrink-0">{card.defend.shield} BLK</span>
+                <span className="text-[11px] font-black shrink-0">{card.defend.shield} BLK</span>
               </div>
               {!isCompact && (
-                <p className="text-[11px] opacity-85 truncate mt-0.5">{card.defend.description}</p>
+                <p className="text-[10px] opacity-85 truncate leading-tight">{card.defend.description}</p>
               )}
             </div>
 
             {/* Footer */}
             <div
-              className={`mt-1.5 pt-1 border-t flex items-center justify-between text-[11px] font-bold ${
+              className={`mt-1 pt-1 border-t flex items-center justify-between text-[10px] font-bold shrink-0 ${
                 variant === 'gold' ? 'border-[#8b6a24] text-[#ebd49c]' : 'border-black/25 text-black/80'
               }`}
             >
               <span className="inline-flex items-center gap-0.5">
                 W:
-                <span className="w-4 h-4 rounded-full inline-flex items-center justify-center text-[9px] text-white" style={{ background: weak.color }}>
+                <span className="w-3.5 h-3.5 rounded-full inline-flex items-center justify-center text-[8px] text-white" style={{ background: weak.color }}>
                   {weak.symbol}
                 </span>
               </span>
               <span className="inline-flex items-center gap-0.5">
                 R:
-                <span className="w-4 h-4 rounded-full inline-flex items-center justify-center text-[9px] text-white" style={{ background: res.color }}>
+                <span className="w-3.5 h-3.5 rounded-full inline-flex items-center justify-center text-[8px] text-white" style={{ background: res.color }}>
                   {res.symbol}
                 </span>
                 -20

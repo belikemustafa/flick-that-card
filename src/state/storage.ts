@@ -47,10 +47,32 @@ const VALID_SCALE = new Set<ArenaCardScale>(['compact', 'large']);
 
 function getStore(custom?: Storage): Storage | null {
   if (custom) return custom;
-  if (typeof window !== 'undefined' && window.localStorage) {
-    return window.localStorage;
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      return window.localStorage;
+    }
+  } catch {
+    return null;
   }
   return null;
+}
+
+function safeGetItem(store: Storage | null, key: string): string | null {
+  if (!store) return null;
+  try {
+    return store.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeRemoveItem(store: Storage | null, key: string): void {
+  if (!store) return;
+  try {
+    store.removeItem(key);
+  } catch {
+    // Ignore storage security errors
+  }
 }
 
 function safeParse(raw: string | null): unknown {
@@ -62,15 +84,19 @@ function safeParse(raw: string | null): unknown {
   }
 }
 
+function isKnownCardId(id: unknown): id is string {
+  return typeof id === 'string' && Object.hasOwn(CARDS_BY_ID, id);
+}
+
 export function isValidSquadIds(ids: unknown): ids is [string, string, string] {
   if (!Array.isArray(ids) || ids.length !== 3) return false;
-  if (!ids.every((id) => typeof id === 'string' && Boolean(CARDS_BY_ID[id]))) return false;
+  if (!ids.every((id) => isKnownCardId(id))) return false;
   return new Set(ids).size === 3;
 }
 
 export function loadSettings(customStore?: Storage): MatchSettings {
   const store = getStore(customStore);
-  const parsed = safeParse(store?.getItem(KEYS.settings) ?? null);
+  const parsed = safeParse(safeGetItem(store, KEYS.settings));
   if (!parsed || typeof parsed !== 'object') {
     return { ...DEFAULT_SETTINGS };
   }
@@ -121,7 +147,7 @@ export function saveSettings(settings: MatchSettings, customStore?: Storage): vo
 
 export function loadActiveSquadIds(customStore?: Storage): [string, string, string] {
   const store = getStore(customStore);
-  const parsed = safeParse(store?.getItem(KEYS.activeSquad) ?? null);
+  const parsed = safeParse(safeGetItem(store, KEYS.activeSquad));
   if (isValidSquadIds(parsed)) {
     return parsed;
   }
@@ -140,18 +166,22 @@ export function saveActiveSquadIds(ids: [string, string, string], customStore?: 
 
 export function loadSavedSquads(customStore?: Storage): SavedSquad[] {
   const store = getStore(customStore);
-  const parsed = safeParse(store?.getItem(KEYS.savedSquads) ?? null);
+  const parsed = safeParse(safeGetItem(store, KEYS.savedSquads));
   if (!Array.isArray(parsed)) return [];
   const valid: SavedSquad[] = [];
+  const seenIds = new Set<string>();
   for (const item of parsed) {
     if (
       item &&
       typeof item === 'object' &&
       typeof (item as SavedSquad).id === 'string' &&
+      (item as SavedSquad).id.trim().length > 0 &&
+      !seenIds.has((item as SavedSquad).id) &&
       typeof (item as SavedSquad).name === 'string' &&
       (item as SavedSquad).name.trim().length > 0 &&
       isValidSquadIds((item as SavedSquad).cardIds)
     ) {
+      seenIds.add((item as SavedSquad).id);
       valid.push({
         id: (item as SavedSquad).id,
         name: (item as SavedSquad).name.trim().slice(0, 32),
@@ -175,7 +205,7 @@ export function saveSavedSquads(squads: SavedSquad[], customStore?: Storage): vo
 
 export function loadStats(customStore?: Storage): PlayerStats {
   const store = getStore(customStore);
-  const parsed = safeParse(store?.getItem(KEYS.stats) ?? null);
+  const parsed = safeParse(safeGetItem(store, KEYS.stats));
   if (!parsed || typeof parsed !== 'object') {
     return { ...DEFAULT_STATS, favorites: [] };
   }
@@ -183,7 +213,7 @@ export function loadStats(customStore?: Storage): PlayerStats {
   const num = (v: unknown) =>
     typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0;
   const favs = Array.isArray(obj.favorites)
-    ? obj.favorites.filter((id): id is string => typeof id === 'string' && Boolean(CARDS_BY_ID[id]))
+    ? obj.favorites.filter((id): id is string => isKnownCardId(id))
     : [];
 
   return {
@@ -208,8 +238,8 @@ export function saveStats(stats: PlayerStats, customStore?: Storage): void {
 export function resetAllSavedData(customStore?: Storage): void {
   const store = getStore(customStore);
   if (!store) return;
-  store.removeItem(KEYS.settings);
-  store.removeItem(KEYS.activeSquad);
-  store.removeItem(KEYS.savedSquads);
-  store.removeItem(KEYS.stats);
+  safeRemoveItem(store, KEYS.settings);
+  safeRemoveItem(store, KEYS.activeSquad);
+  safeRemoveItem(store, KEYS.savedSquads);
+  safeRemoveItem(store, KEYS.stats);
 }
